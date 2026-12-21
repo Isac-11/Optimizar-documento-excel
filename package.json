@@ -1,0 +1,7 @@
+{
+  "name": "generador-cartas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generador de cartas PAC y Traslado de pago (sitio estático)",
+  "scripts": { "dev": "npx serve ." }
+}

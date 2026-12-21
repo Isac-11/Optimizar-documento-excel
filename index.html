@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Generador de cartas · PAC y Traslado de pago</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Generador de cartas · PAC y Traslado de pago</h1>
+  <p class="sub">Los datos del Excel se procesan en tu navegador; no se envían a ningún servidor.</p>
+
+  <section class="card">
+    <label class="l">Traslado de pago de SUM A SUM</label>
+    <div class="row"><div class="file" id="n1">Ningún archivo</div><input type="file" id="f1" accept=".xlsx,.xls" hidden><button class="btn" data-pick="f1">Adjuntar</button></div>
+
+    <label class="l">Pago automático en cuenta</label>
+    <div class="row"><div class="file" id="n2">Ningún archivo</div><input type="file" id="f2" accept=".xlsx,.xls" hidden><button class="btn" data-pick="f2">Adjuntar</button></div>
+
+    <label class="l" for="mot">Motivo</label>
+    <div class="row"><select id="mot">
+      <option value="all">Todos los motivos</option>
+      <option value="traslado">Traslado de pago (de sum. a sum.)</option>
+      <option value="errado">Devolución de pago errado</option>
+      <option value="pac">Pago automático en cuenta - PAC</option>
+    </select></div>
+
+    <label class="l" for="suc">Sucursal</label>
+    <div class="row"><select id="suc"><option value="all">Todas las sucursales</option></select></div>
+
+    <div class="row" style="justify-content:flex-end;margin:0"><button class="btn pri" id="gen" disabled>Generar</button></div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="card hide" id="res">
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <label>Fecha de la carta <input type="date" id="fecha"></label>
+      <label><input type="checkbox" id="all" checked> Seleccionar todo</label>
+      <label><input type="checkbox" id="hl"> Resaltar campos en amarillo</label>
+      <input type="search" id="q" placeholder="Buscar solicitud, cliente o suministro">
+    </div>
+    <div class="bulk hide" id="bulk">
+      <span>Edición rápida PAC · fecha de carta del cliente para todas:</span>
+      <input type="date" id="bulkDate"><button class="btn sm" id="bulkGo">Aplicar a todas</button>
+    </div>
+    <div class="tools">
+      <button class="btn pri" id="zip">Descargar seleccionadas (ZIP)</button>
+      <button class="btn" id="merge">Descargar todas en 1 PDF</button>
+    </div>
+    <p class="msg" id="msg2"></p>
+    <div class="wrap"><table>
+      <thead><tr><th></th><th>Solicitud</th><th>Cliente</th><th>Sum.</th><th>Sucursal</th><th>Tipo</th><th>Campos amarillos (completar)</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <p class="msg mut">Si un campo amarillo no viene en el Excel, complétalo aquí. En PAC, la fecha de la carta del cliente se precarga con la Fecha Recep. del Excel; corrígela si es distinta.</p>
+  </section>
+</main>
+
+<script src="libs/xlsx.full.min.js"></script>
+<script src="libs/jspdf.umd.min.js"></script>
+<script src="libs/jszip.min.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
