@@ -34,7 +34,7 @@ function drawLetter(d, r, o){
   const yy=String(fe.slice(0,4)).slice(-2);
   rich([S(r.s.p+"."+(r.sol||"0")+"."+yy,{b:1})],{after:1});
   rich([S((pac?CIUDAD.pac:CIUDAD.tra)+", "),dat(longDate(fe,1))],{after:1});
-  rich([S("Señor")],{after:0}); rich([S(r.nombre,{b:1,hl:1})],{after:0});
+  rich([S("Señor(a)")],{after:0}); rich([S(r.nombre,{b:1,hl:1})],{after:0});
   if(pac){
     if(r.correo) rich([S("Correo de notificación: "),Object.assign(lnk(r.correo,"mailto:"+r.correo),{hl:1})],{after:0});
     y+=LH*2;
